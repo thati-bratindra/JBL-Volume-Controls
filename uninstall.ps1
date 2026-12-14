@@ -8,4 +8,5 @@ Start-Sleep -Milliseconds 500
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Programs\JBLVolumeControls') -Recurse -Force -ErrorAction SilentlyContinue
 if ($RemoveSettings) { Remove-Item (Join-Path $env:APPDATA 'JBLVolumeControls') -Recurse -Force -ErrorAction SilentlyContinue }
 
-'JBL Volume Controls removed. App volumes stay where they were; reset them in Settings > System > Sound > Volume mixer if needed.'
+'JBL Volume Controls removed. App volumes stay where they were. To reset them, open Settings > System > Sound and pick'
+'"Volume mixer" (Windows 11) or "App volume and device preferences" (Windows 10).'

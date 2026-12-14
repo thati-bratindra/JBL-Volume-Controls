@@ -1,8 +1,17 @@
 Plug your JBL Charge 5 into your PC with a USB-C cable and get volume keys that work, with every step sounding even.
 
+## What's new in 1.1.0
+
+- **A real Settings window.** Double-click the tray icon. Pick your speaker and type the minimum and maximum
+  volume (in dB); the window explains in plain words what a higher or lower number would do. Quick picks, a chart
+  and the current level are there too.
+- **Windows 10 support.** Works on Windows 10 and 11, 64-bit and 32-bit, with Windows 10 steps in the guide.
+- **Mac version (early, untested).** A menu bar app for macOS 14.2 or later, in the `mac` folder of the
+  source code. Build it with `mac/build.sh` and please report how it goes.
+
 ## Which file do I download?
 
-- **JBLVolumeControls-v1.0.0.zip**: the app plus an easy step-by-step guide (start here)
+- **JBLVolumeControls-v1.1.0.zip**: the app plus an easy step-by-step guide (start here)
 - **JBLVolumeControls.exe**: just the app
 
 ## Quick start

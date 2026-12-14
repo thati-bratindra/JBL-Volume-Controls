@@ -1,6 +1,6 @@
 [assembly: System.Reflection.AssemblyTitle("JBL Volume Controls")]
 [assembly: System.Reflection.AssemblyProduct("JBL Volume Controls")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 
 namespace JblVolumeControls
 {

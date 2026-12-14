@@ -24,7 +24,10 @@ You need:
 5. Plug the cable into the speaker. Plug the other end into the computer.
 
 6. Click the speaker picture at the bottom-right of the screen, next to the clock.
-   Click the little arrow ( > ) next to the volume bar.
+
+   Windows 11: click the little arrow ( > ) next to the volume bar.
+   Windows 10: click the name of the speaker above the volume bar.
+
    Pick "Speakers (Zgmicro AUDIO)".
 
    Can't find it? Unplug the cable and plug it in again.
@@ -60,6 +63,13 @@ The JBL Volume Controls app fixes that.
 
 Start quiet! Turn it up slowly so it isn't too loud.
 
+6. Want to change how it sounds? Double-click the blue speaker picture to open Settings.
+   - Low volume too quiet to hear? Click "Louder minimum", or type a higher number
+     (closer to 0) in the "Minimum volume" box, like -40 instead of -50.
+   - Want it to never get too loud? Type a lower number in the "Maximum volume" box, like -10 instead of 0.
+   - Under each box, Settings tells you what a higher or lower number would do.
+   Changes happen right away. Click "Restore defaults" to undo them.
+
 
 ## Part 3: Go back to Bluetooth
 
@@ -84,3 +94,22 @@ Start quiet! Turn it up slowly so it isn't too loud.
 
 - I want to turn the app off:
   right-click the blue speaker picture and click "Exit".
+
+
+## On a Mac (early version)
+
+The Mac app is new and hasn't been tested yet. It needs macOS 14.2 (Sonoma) or newer.
+
+1. Do Part 1 above. To pick the speaker, click the Sound icon in the menu bar
+   (top-right of the screen) and pick your speaker.
+
+2. Open "JBL Volume Controls". The first time, right-click it and click "Open".
+
+3. When your Mac asks to allow "System Audio Recording", click Allow.
+   The app only passes the sound to your speaker. It never records or saves it.
+
+4. A speaker picture appears in the menu bar. Click it, then click "Settings…"
+   and tick "Start automatically when the Mac starts".
+
+5. If the volume keys don't work, open Settings and click "Allow the volume keys…".
+   You can also use the volume slider in the speaker picture's menu.

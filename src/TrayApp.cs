@@ -23,6 +23,7 @@ namespace JblVolumeControls
         readonly FileSystemWatcher settingsWatcher;
 
         ToolStripMenuItem statusItem, pauseItem, autostartItem;
+        SettingsWindow settingsWindow;
         volatile bool settingsChanged;
 
         public TrayApp()
@@ -36,6 +37,7 @@ namespace JblVolumeControls
             trayIcon.ContextMenuStrip = BuildMenu();
             trayIcon.Icon = idleIcon;
             trayIcon.Text = AppInfo.Name;
+            trayIcon.DoubleClick += delegate { OpenSettings(); };
             trayIcon.Visible = true;
 
             settingsWatcher = WatchSettingsFile();
@@ -54,13 +56,15 @@ namespace JblVolumeControls
             pauseItem = new ToolStripMenuItem("Pause", null, delegate { TogglePause(); });
             autostartItem = new ToolStripMenuItem("Start with Windows", null, delegate { ToggleAutostart(); });
 
+            var settingsItem = new ToolStripMenuItem("Settings...", null, delegate { OpenSettings(); });
+            settingsItem.Font = new Font(settingsItem.Font, FontStyle.Bold);   // also what double-clicking the icon does
+
             var menu = new ContextMenuStrip();
             menu.Items.Add(statusItem);
             menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(settingsItem);
             menu.Items.Add(pauseItem);
             menu.Items.Add(autostartItem);
-            menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(new ToolStripMenuItem("Edit settings...", null, delegate { OpenSettingsFile(); }));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(new ToolStripMenuItem("Exit", null, delegate { Exit(); }));
 
@@ -103,7 +107,7 @@ namespace JblVolumeControls
                 Thread.Sleep(100);                  // let the editor finish writing
                 Settings settings = Settings.Load(false);
                 settingsChanged = false;
-                volume.UseSettings(settings);
+                if (!settings.SameAs(volume.Settings)) volume.UseSettings(settings);   // the Settings window already applied its own saves
             }
             catch (IOException) { }                 // file still busy: OnTimer tries again
         }
@@ -120,9 +124,15 @@ namespace JblVolumeControls
             catch (Exception ex) { MessageBox.Show(ex.Message, AppInfo.Name); }
         }
 
-        static void OpenSettingsFile()
+        void OpenSettings()
         {
-            try { Process.Start("notepad.exe", "\"" + Settings.FilePath + "\""); } catch { }
+            if (settingsWindow == null || settingsWindow.IsDisposed)
+            {
+                settingsWindow = new SettingsWindow(volume, workingIcon);
+                settingsWindow.Show();
+            }
+            if (settingsWindow.WindowState == FormWindowState.Minimized) settingsWindow.WindowState = FormWindowState.Normal;
+            settingsWindow.Activate();
         }
 
         void ShowStatus()
@@ -135,6 +145,7 @@ namespace JblVolumeControls
             string tooltip = AppInfo.Name + ": " + (volume.IsConnected ? level : "speaker not connected");
             trayIcon.Text = tooltip.Length > TooltipMaxLength ? tooltip.Substring(0, TooltipMaxLength) : tooltip;
             trayIcon.Icon = volume.IsConnected && !volume.Paused ? workingIcon : idleIcon;
+            pauseItem.Checked = volume.Paused;      // Pause can also be changed in the Settings window
         }
 
         /// <summary>For example "42% = -29.0 dB", "muted" or "0% (silent)".</summary>
@@ -152,6 +163,7 @@ namespace JblVolumeControls
         void Exit()
         {
             checkTimer.Stop();
+            if (settingsWindow != null && !settingsWindow.IsDisposed) settingsWindow.Close();
             settingsWatcher.EnableRaisingEvents = false;
             volume.Stop();
             trayIcon.Visible = false;

@@ -1,17 +1,25 @@
 # Builds bin\JBLVolumeControls.exe (the tray app) and bin\JBLVolumeControlsProbe.exe (a diagnostic tool)
-# with the C# compiler that comes with Windows. No SDK needed.
+# with the C# compiler that comes with Windows 10 and 11 (.NET Framework 4.x). No SDK needed.
 $ErrorActionPreference = 'Stop'
 
-$compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$sources = Get-ChildItem (Join-Path $PSScriptRoot 'src') -Filter *.cs | ForEach-Object FullName
+# 64-bit Windows has the compiler under Framework64; 32-bit Windows 10 only has Framework.
+$compiler = 'Framework64', 'Framework' |
+    ForEach-Object { Join-Path $env:WINDIR "Microsoft.NET\$_\v4.0.30319\csc.exe" } |
+    Where-Object { Test-Path $_ } |
+    Select-Object -First 1
+if (-not $compiler) { throw 'The .NET Framework 4 C# compiler (csc.exe) was not found. It comes with Windows 10 and 11.' }
+
+$src = Join-Path $PSScriptRoot 'src'
+$sources = Get-ChildItem $src -Filter *.cs | ForEach-Object FullName
 $out = Join-Path $PSScriptRoot 'bin'
-$references = '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll'
+$options = '/nologo', '/optimize+', "/win32manifest:$src\app.manifest",
+           '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll'
 New-Item -ItemType Directory -Force $out | Out-Null
 
-& $compiler /nologo /optimize+ /target:winexe "/out:$out\JBLVolumeControls.exe" @references $sources
+& $compiler @options /target:winexe "/out:$out\JBLVolumeControls.exe" $sources
 if ($LASTEXITCODE) { throw 'Building JBLVolumeControls.exe failed.' }
 
-& $compiler /nologo /optimize+ /target:exe /define:PROBE "/out:$out\JBLVolumeControlsProbe.exe" @references $sources
+& $compiler @options /target:exe /define:PROBE "/out:$out\JBLVolumeControlsProbe.exe" $sources
 if ($LASTEXITCODE) { throw 'Building JBLVolumeControlsProbe.exe failed.' }
 
 "Built $out\JBLVolumeControls.exe and $out\JBLVolumeControlsProbe.exe"
