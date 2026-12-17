@@ -199,8 +199,9 @@ open "build/JBL Volume Controls.app"
 | `src/Settings.cs` | Reads and writes `settings.ini` |
 | `src/AudioDevices.cs` | Finds output devices by name |
 | `src/CoreAudioInterop.cs` | Windows audio API declarations |
-| `src/Autostart.cs` | "Start with Windows" |
+| `src/Autostart.cs` | "Start with Windows" (a Task Scheduler task that runs at sign-in) |
 | `src/TrayIcons.cs` | Draws the tray icon |
+| `src/app.ico` | The exe's icon, made from the tray icon drawing by `make-icon.ps1` (rerun it after changing the drawing) |
 | `src/Probe.cs` | The diagnostic tool |
 | `src/app.manifest` | Windows 10/11 compatibility, no admin rights, sharp on high-DPI screens |
 | `mac/Sources/` | The macOS menu bar app (Swift) |

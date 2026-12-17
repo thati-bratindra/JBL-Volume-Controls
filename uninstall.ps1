@@ -3,7 +3,8 @@
 param([switch]$RemoveSettings)
 
 Get-Process -Name JBLVolumeControls -ErrorAction SilentlyContinue | Stop-Process -Force
-Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name JBLVolumeControls -ErrorAction SilentlyContinue
+Unregister-ScheduledTask -TaskName JBLVolumeControls -Confirm:$false -ErrorAction SilentlyContinue
+Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name JBLVolumeControls -ErrorAction SilentlyContinue   # 1.1.0 and earlier
 Start-Sleep -Milliseconds 500
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Programs\JBLVolumeControls') -Recurse -Force -ErrorAction SilentlyContinue
 if ($RemoveSettings) { Remove-Item (Join-Path $env:APPDATA 'JBLVolumeControls') -Recurse -Force -ErrorAction SilentlyContinue }

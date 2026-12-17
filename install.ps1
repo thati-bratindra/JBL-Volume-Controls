@@ -15,7 +15,17 @@ Start-Sleep -Milliseconds 500
 
 Copy-Item (Join-Path $bin 'JBLVolumeControls.exe'), (Join-Path $bin 'JBLVolumeControlsProbe.exe') $installFolder -Force
 $exe = Join-Path $installFolder 'JBLVolumeControls.exe'
-Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name JBLVolumeControls -Value "`"$exe`""
+# Start at sign-in with a Task Scheduler task: Windows runs it right away, while Run key apps wait in line.
+# Same settings as the app's own "Start with Windows" (see src\Autostart.cs).
+$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+Register-ScheduledTask -TaskName JBLVolumeControls -Force `
+    -Description 'Starts JBL Volume Controls when you sign in. Turn it off from the app''s tray menu.' `
+    -Action (New-ScheduledTaskAction -Execute "`"$exe`"") `
+    -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $user) `
+    -Principal (New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited) `
+    -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+                   -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 4 -MultipleInstances IgnoreNew) | Out-Null
+Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name JBLVolumeControls -ErrorAction SilentlyContinue   # 1.1.0 and earlier
 "Installed to $installFolder (starts with Windows)"
 
 if (-not $NoLaunch) {

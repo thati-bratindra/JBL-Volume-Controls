@@ -1,5 +1,15 @@
 Plug your JBL Charge 5 into your PC with a USB-C cable and get volume keys that work, with every step sounding even.
 
+## What's new in 1.1.1
+
+- **Starts right after you sign in.** "Start with Windows" used to wait in line behind every other startup app,
+  so the volume keys could take a few minutes to start working after you turned on your PC. It now uses a
+  Task Scheduler task that runs as soon as you sign in. Still no admin rights needed.
+- **Nothing to redo.** If you already had "Start with Windows" on, the app switches itself over the first time
+  you run 1.1.1.
+- **An icon for the app.** `JBLVolumeControls.exe` now shows the blue speaker in File Explorer instead of a
+  blank program icon.
+
 ## What's new in 1.1.0
 
 - **A real Settings window.** Double-click the tray icon. Pick your speaker and type the minimum and maximum
@@ -11,7 +21,7 @@ Plug your JBL Charge 5 into your PC with a USB-C cable and get volume keys that 
 
 ## Which file do I download?
 
-- **JBLVolumeControls-v1.1.0.zip**: the app plus an easy step-by-step guide (start here)
+- **JBLVolumeControls-v1.1.1.zip**: the app plus an easy step-by-step guide (start here)
 - **JBLVolumeControls.exe**: just the app
 
 ## Quick start

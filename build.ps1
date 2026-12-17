@@ -12,8 +12,9 @@ if (-not $compiler) { throw 'The .NET Framework 4 C# compiler (csc.exe) was not 
 $src = Join-Path $PSScriptRoot 'src'
 $sources = Get-ChildItem $src -Filter *.cs | ForEach-Object FullName
 $out = Join-Path $PSScriptRoot 'bin'
-$options = '/nologo', '/optimize+', "/win32manifest:$src\app.manifest",
-           '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll'
+$options = '/nologo', '/optimize+', "/win32manifest:$src\app.manifest", "/win32icon:$src\app.ico",
+           '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
+           '/r:System.Core.dll', '/r:Microsoft.CSharp.dll'   # for "dynamic", used to talk to Task Scheduler
 New-Item -ItemType Directory -Force $out | Out-Null
 
 & $compiler @options /target:winexe "/out:$out\JBLVolumeControls.exe" $sources

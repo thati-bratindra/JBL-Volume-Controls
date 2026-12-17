@@ -6,10 +6,13 @@ using System.Windows.Forms;
 
 namespace JblVolumeControls
 {
-    /// <summary>Draws the tray icon: a speaker with two sound waves, blue when working, grey otherwise.</summary>
+    /// <summary>
+    /// Draws the tray icon: a speaker with two sound waves, blue when working, grey otherwise.
+    /// The exe's own icon (src\app.ico) is the blue one, made from this drawing by make-icon.ps1.
+    /// </summary>
     static class TrayIcons
     {
-        static readonly Color WorkingColor = Color.FromArgb(0, 168, 204);
+        public static readonly Color WorkingColor = Color.FromArgb(0, 168, 204);
         static readonly Color IdleColor = Color.FromArgb(140, 140, 140);
 
         [DllImport("user32.dll")]
@@ -20,10 +23,23 @@ namespace JblVolumeControls
 
         static Icon Draw(Color color)
         {
-            int size = SystemInformation.SmallIconSize.Width;
+            using (Bitmap bitmap = Picture(color, SystemInformation.SmallIconSize.Width))
+            {
+                IntPtr handle = bitmap.GetHicon();
+                try
+                {
+                    using (Icon temporary = Icon.FromHandle(handle)) return (Icon)temporary.Clone();
+                }
+                finally { DestroyIcon(handle); }
+            }
+        }
+
+        /// <summary>The speaker picture at any size, on a transparent background.</summary>
+        public static Bitmap Picture(Color color, int size)
+        {
             float unit = size / 16f;                    // shapes are laid out on a 16x16 grid
 
-            using (var bitmap = new Bitmap(size, size))
+            var bitmap = new Bitmap(size, size);
             using (Graphics g = Graphics.FromImage(bitmap))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -43,14 +59,8 @@ namespace JblVolumeControls
                     g.DrawArc(pen, 5.5f * unit, 4.5f * unit, 5 * unit, 7 * unit, -50, 100);     // small wave
                     g.DrawArc(pen, 3.5f * unit, 1.5f * unit, 9 * unit, 13 * unit, -50, 100);    // big wave
                 }
-
-                IntPtr handle = bitmap.GetHicon();
-                try
-                {
-                    using (Icon temporary = Icon.FromHandle(handle)) return (Icon)temporary.Clone();
-                }
-                finally { DestroyIcon(handle); }
             }
+            return bitmap;
         }
     }
 }

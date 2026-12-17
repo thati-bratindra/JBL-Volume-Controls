@@ -48,6 +48,8 @@ namespace JblVolumeControls
 
             volume.Check(true);
             ShowStatus();
+
+            try { Autostart.UpgradeOldEntry(); } catch { }   // keeps working the old, slower way if this fails
         }
 
         ContextMenuStrip BuildMenu()
