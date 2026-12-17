@@ -34,30 +34,46 @@ namespace JblVolumeControls
             RemoveRunKey();
         }
 
-        /// <summary>Moves a Run key entry left by an older version over to the faster task.</summary>
-        public static void UpgradeOldEntry()
+        /// <summary>
+        /// Moves a Run key entry left by an older version over to the faster task. With
+        /// <paramref name="takeOverOtherCopies"/> (the installed copy), a task or Run key entry that starts
+        /// a copy somewhere else, such as the download it was installed from, now starts this copy.
+        /// </summary>
+        public static void UpgradeOldEntry(bool takeOverOtherCopies)
         {
-            if (!RunKeyIsOn()) return;
+            string taskExe = TaskExe();
+            bool taskIsMine = taskExe != null && SamePath(taskExe, Application.ExecutablePath);
+            bool runKeyIsMine = RunKeyIsOn();
+
+            bool wanted = takeOverOtherCopies ? taskExe != null || RunKeyCommand() != null : runKeyIsMine;
+            if (!wanted || (taskIsMine && RunKeyCommand() == null)) return;
             CreateTask();
             RemoveRunKey();
         }
 
         static bool TaskIsOn()
         {
+            string exe = TaskExe();
+            return exe != null && SamePath(exe, Application.ExecutablePath);
+        }
+
+        /// <summary>The program the task starts, or null if there's no task or it's turned off.</summary>
+        static string TaskExe()
+        {
             try
             {
                 dynamic task = TaskFolder().GetTask(TaskName);
-                if (!task.Enabled) return false;
+                if (!task.Enabled) return null;
                 foreach (dynamic action in task.Definition.Actions)
                 {
                     string path = action.Path as string;
-                    if (path != null && SamePath(path, Application.ExecutablePath)) return true;
+                    if (!string.IsNullOrEmpty(path)) return path;
                 }
-                return false;
+                return null;
             }
             catch (Exception ex)
             {
-                if (IsNotFound(ex)) return false;
+                if (IsNotFound(ex)) return null;
                 throw;
             }
         }
@@ -132,11 +148,16 @@ namespace JblVolumeControls
 
         static bool RunKeyIsOn()
         {
+            string command = RunKeyCommand();
+            return command != null &&
+                   command.IndexOf(Application.ExecutablePath, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        static string RunKeyCommand()
+        {
             using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RunKey))
             {
-                string command = key == null ? null : key.GetValue(AppInfo.Id) as string;
-                return command != null &&
-                       command.IndexOf(Application.ExecutablePath, StringComparison.OrdinalIgnoreCase) >= 0;
+                return key == null ? null : key.GetValue(AppInfo.Id) as string;
             }
         }
 

@@ -3,7 +3,7 @@
      and 11 don't run it in a compatibility mode), that it needs no admin rights, and that it draws itself
      sharply on high-DPI screens. -->
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.1.1.0" name="JBLVolumeControls.app"/>
+  <assemblyIdentity version="1.2.0.0" name="JBLVolumeControls.app"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">

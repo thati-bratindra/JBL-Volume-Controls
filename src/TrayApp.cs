@@ -26,7 +26,7 @@ namespace JblVolumeControls
         SettingsWindow settingsWindow;
         volatile bool settingsChanged;
 
-        public TrayApp()
+        public TrayApp(bool justInstalled)
         {
             uiThread.CreateControl();
             IntPtr handle = uiThread.Handle;        // creating the handle lets other threads post work to us
@@ -49,7 +49,13 @@ namespace JblVolumeControls
             volume.Check(true);
             ShowStatus();
 
-            try { Autostart.UpgradeOldEntry(); } catch { }   // keeps working the old, slower way if this fails
+            // Keeps working the old way if this fails.
+            try { Autostart.UpgradeOldEntry(SelfInstall.IsInstalledCopy); } catch { }
+
+            if (justInstalled)
+                trayIcon.ShowBalloonTip(10000, AppInfo.Name + " is ready",
+                    "It's installed on this PC now, so you can delete the file you downloaded. " +
+                    "Right-click this icon for Settings and Start with Windows.", ToolTipIcon.Info);
         }
 
         ContextMenuStrip BuildMenu()

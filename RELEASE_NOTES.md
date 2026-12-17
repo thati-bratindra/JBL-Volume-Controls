@@ -1,5 +1,16 @@
 Plug your JBL Charge 5 into your PC with a USB-C cable and get volume keys that work, with every step sounding even.
 
+## What's new in 1.2.0
+
+- **Installs itself.** Just double-click `JBLVolumeControls.exe`, right from your Downloads folder. The first
+  time, it copies itself to a safe place on your PC (no admin rights needed) and runs from there, so you can
+  delete the download afterwards. "Start with Windows" keeps working even if you move or delete that file.
+- **Easy updates.** Opening a newer version closes the old one, replaces it and keeps your settings and
+  "Start with Windows".
+- **Clearer guide.** The app makes your computer's volume keys and volume bar work. The + and − buttons on
+  the speaker itself can't work in cable mode: the speaker doesn't tell the computer when they're pressed.
+  The guide now says so.
+
 ## What's new in 1.1.1
 
 - **Starts right after you sign in.** "Start with Windows" used to wait in line behind every other startup app,
@@ -21,14 +32,14 @@ Plug your JBL Charge 5 into your PC with a USB-C cable and get volume keys that 
 
 ## Which file do I download?
 
-- **JBLVolumeControls-v1.1.1.zip**: the app plus an easy step-by-step guide (start here)
+- **JBLVolumeControls-v1.2.0.zip**: the app plus an easy step-by-step guide (start here)
 - **JBLVolumeControls.exe**: just the app
 
 ## Quick start
 
 1. Turn the speaker on. Hold **Play + Bluetooth** for about 10 seconds, until you hear the disconnect sound.
 2. Plug the speaker into your PC with a USB-C cable. Pick **Speakers (Zgmicro AUDIO)** as your sound output.
-3. Put `JBLVolumeControls.exe` in your Documents folder and double-click it. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
+3. Double-click `JBLVolumeControls.exe` (right from Downloads is fine). If you see "Windows protected your PC", click **More info**, then **Run anyway**. It installs itself the first time, so you can delete the download afterwards.
 4. Right-click the blue speaker icon by the clock and click **Start with Windows**.
 
 To go back to Bluetooth: keep the cable plugged in and hold **Play + Bluetooth** for about 10 seconds again.

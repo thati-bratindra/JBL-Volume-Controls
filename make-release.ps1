@@ -1,7 +1,7 @@
 # Builds the app and puts the release files in the release folder:
 #   release\JBLVolumeControls.exe
 #   release\JBLVolumeControls-v<version>.zip   (the exe plus the easy connection guide)
-param([string]$Version = '1.1.1')
+param([string]$Version = '1.2.0')
 $ErrorActionPreference = 'Stop'
 
 & (Join-Path $PSScriptRoot 'build.ps1')

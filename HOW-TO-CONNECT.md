@@ -5,7 +5,7 @@ You need:
 - your JBL Charge 5 speaker
 - a USB-C cable
 - a Windows computer
-- the app JBLVolumeControls.exe (it makes the volume buttons work)
+- the app JBLVolumeControls.exe (it makes your computer's volume keys work)
 
 
 ## Part 1: Turn on cable mode
@@ -40,30 +40,35 @@ While cable mode is on:
 - Bluetooth won't work.
 
 
-## Part 2: Make the volume buttons work
+## Part 2: Make the volume keys work
 
 In cable mode, the speaker doesn't listen to the computer's volume.
 The JBL Volume Controls app fixes that.
 
-1. Put JBLVolumeControls.exe in your Documents folder and leave it there.
+The + and - buttons on the speaker itself don't do anything in cable mode,
+and no app can change that: the speaker doesn't tell the computer when they're pressed.
+Use the volume keys on your keyboard or the volume bar on the screen instead.
 
-2. Double-click JBLVolumeControls.exe.
+1. Double-click JBLVolumeControls.exe. It's fine to open it right from your Downloads folder.
 
    You might see a blue box that says "Windows protected your PC".
    That's normal for new apps. Click "More info", then click "Run anyway".
 
-3. Look for a small blue speaker picture next to the clock.
+   The first time, the app installs itself on your computer (no password needed).
+   After that you can delete the file you downloaded.
+
+2. Look for a small blue speaker picture next to the clock.
    Can't see it? Click the up arrow ( ^ ) next to the clock.
 
-4. Right-click the blue speaker picture. Click "Start with Windows".
+3. Right-click the blue speaker picture. Click "Start with Windows".
    Now the app turns on by itself every time the computer starts.
 
-5. Play some music. Turn it up and down with the volume keys or the volume bar.
+4. Play some music. Turn it up and down with the volume keys or the volume bar.
    Each press makes it a little louder or a little quieter.
 
 Start quiet! Turn it up slowly so it isn't too loud.
 
-6. Want to change how it sounds? Double-click the blue speaker picture to open Settings.
+5. Want to change how it sounds? Double-click the blue speaker picture to open Settings.
    - Low volume too quiet to hear? Click "Louder minimum", or type a higher number
      (closer to 0) in the "Minimum volume" box, like -40 instead of -50.
    - Want it to never get too loud? Type a lower number in the "Maximum volume" box, like -10 instead of 0.
@@ -91,6 +96,9 @@ Start quiet! Turn it up slowly so it isn't too loud.
 - No sound:
   right-click the blue speaker picture and make sure "Pause" doesn't have a tick next to it.
   Then make sure the volume isn't at 0.
+
+- The + and - buttons on the speaker don't change the volume:
+  that's normal in cable mode. Use the volume keys on your keyboard or the volume bar.
 
 - I want to turn the app off:
   right-click the blue speaker picture and click "Exit".
